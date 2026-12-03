@@ -4,19 +4,19 @@ $map = [];
 
 // Get the input data and build a map
 $input_data = fopen("./input.txt", "r");
-while (($line = fgets($input_data)) !== false) {        
+while (($line = fgets($input_data)) !== false) {
   $map[] = str_split(trim($line));
 }
 
 $square_counter = 0;
 $max_dimension = count($map[0])-1;
 $testing_dimension = $max_dimension;
+
 // Loop all the possible square sizes, 
 //  start at the largest (Maximum dimensions of map)
 //  ending at 1x1
 while($testing_dimension > 0){
-    // For each dimension loop the rows and columns to find a # 
-    
+    // For each dimension, loop the rows and columns to find a #
     foreach($map as $x=>$rows){
         foreach($rows as $y=>$columns){
             if($columns === '#'){
@@ -25,13 +25,13 @@ while($testing_dimension > 0){
                 if( isset($map[$x+$testing_dimension][$y]) && $map[$x+$testing_dimension][$y] === '#'
                     && isset($map[$x][$y+$testing_dimension]) && $map[$x][$y+$testing_dimension] === '#'
                     && isset($map[$x+$testing_dimension][$y+$testing_dimension]) && $map[$x+$testing_dimension][$y+$testing_dimension] === '#'
-                ){                    
+                ){
                     // Optional visualization of each map with found square drawn
                     visualize($map, $x, $y, $testing_dimension);
 
                     // We have found a square, increase the counter
                     $square_counter++;
-                }                
+                }
             }
         }
     }
