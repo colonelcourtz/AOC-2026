@@ -27,7 +27,7 @@ while($td > 0){
               $bottomright= @$map[$x+$td-$i][$y+$td]; // Subtract $i from x to move this left
               $bottomleft = @$map[$x][$y+$td-$i]; // Subtract $i from y to move it up
 
-              // The additions and subtractions of $i move serve to rotate the square
+              // The additions and subtractions of $i serve to rotate the square
 
               // Now check if the 4 corners are trees
               if( $topleft === '#' &&
