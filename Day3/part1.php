@@ -1,7 +1,7 @@
 <?php
 
 $map = [];
-
+$start_time = microtime(true);
 // Get the input data and build a map
 $input_data = fopen("./input.txt", "r");
 while (($line = fgets($input_data)) !== false) {
@@ -27,7 +27,7 @@ while($testing_dimension > 0){
                     && isset($map[$x+$testing_dimension][$y+$testing_dimension]) && $map[$x+$testing_dimension][$y+$testing_dimension] === '#'
                 ){
                     // Optional visualization of each map with found square drawn
-                    visualize($map, $x, $y, $testing_dimension);
+                   visualize($map, $x, $y, $testing_dimension);
 
                     // We have found a square, increase the counter
                     $square_counter++;
@@ -40,7 +40,8 @@ while($testing_dimension > 0){
 }
 
 // echo out the solution
-echo $square_counter."\n";exit;
+echo $square_counter."\n";
+echo microtime(true) - $start_time; exit;
 
 
 // Optional visualizer to see the maps with found squares
@@ -76,5 +77,5 @@ function visualize($map, $x, $y, $testing_dimension) {
     echo $output;
 
     // small sleep so we can actually see the printed map
-    usleep(10000);
+    //usleep(10000);
 }
